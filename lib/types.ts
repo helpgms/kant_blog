@@ -4,3 +4,11 @@ export type Post = {
   title: string;
   content: string;
 };
+
+// 회원 데이터의 형태
+export type Member = {
+  id: number;
+  email: string;
+  name: string;
+  created_at: Date;
+};

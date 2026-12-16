@@ -25,11 +25,3 @@ export default async function PostPage({ params }: PageProps<"/posts/[id]">) {
     </div>
   );
 }
-
-// form 태그
-/**
- * <form>
- * <input>
- * </form>
- *
- */

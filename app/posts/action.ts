@@ -22,7 +22,7 @@ export async function createPost(
 
   // 제목 , 내용 확인
   if (!title || !content) {
-    return "제목과 내용을 압력하게요.";
+    return "제목과 내용을 입력하세요.";
   }
 
   // DB Insert
@@ -82,6 +82,6 @@ export async function deletePost(
   }
 
   revalidatePath("/posts");
-  revalidatePath(`/post/${id}`);
+  revalidatePath(`/posts/${id}`);
   redirect("/posts");
 }
