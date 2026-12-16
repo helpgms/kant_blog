@@ -1,22 +1,31 @@
 "use client";
 
 import { useActionState } from "react";
+import type { Post } from "@/lib/types";
 
 type PostFormProps = {
   action: (prev: string, formData: FormData) => Promise<string>;
+  post?: Post;
 };
 
-export default function PostForm({ action }: PostFormProps) {
+export default function PostForm({ action, post }: PostFormProps) {
   // state : 서버 응답 메시지, formAction: 폼 제출 함수
   const [state, formAction, pending] = useActionState(action, "");
 
   return (
     <form action={formAction} className="post-form">
+      {/* 숨겨진 태그 ID */}
+      {post && <input type="hidden" name="id" value={post.id} />}
       <label>
-        제목 <input name="title" required></input>
+        제목 <input name="title" required defaultValue={post?.title}></input>
       </label>
       <label>
-        내용 <textarea name="content" required></textarea>
+        내용{" "}
+        <textarea
+          name="content"
+          required
+          defaultValue={post?.content}
+        ></textarea>
       </label>
       {/* 처리 중에 중복 제출을 방지하기 위해 버튼을 비활성화 */}
       <button type="submit" disabled={pending}>
